@@ -6,9 +6,35 @@ public class Team
     private int _wins;
     private int _losses;
 
-    public Team()
+    public Team(string teamName)
     {
         _roster = new List<Player>();
+        _teamName = teamName;
+    }
+
+    public string GetTeamName()
+    {
+        return _teamName;
+    }
+
+    public int GetWins()
+    {
+        return _wins;
+    }
+
+    public int GetLosses()
+    {
+        return _losses;
+    }
+
+    public void AddWin()
+    {
+        _wins++;
+    }
+
+    public void AddLoss()
+    {
+        _losses++;
     }
     public void AddPlayer(Player player)
     {

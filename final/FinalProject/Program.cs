@@ -6,13 +6,14 @@ class Program
     {
         List<Team> teams = new List<Team>();
         List<Manager> managers = new List<Manager>();
-        Team userTeam = new Team();
+        Team userTeam = new Team("My Team");
         teams.Add(userTeam);
         managers.Add(new HumanManager(userTeam));
 
         for (int i = 0; i < 5; i++)
         {
-            Team aiTeam = new Team();
+            int AIteamNumber = i + 1;
+            Team aiTeam = new Team($"AI Team {AIteamNumber}");
             teams.Add(aiTeam);
             managers.Add(new AIManager(aiTeam));
         }
@@ -30,6 +31,18 @@ class Program
         draft.RunDraft(managers, teams, availablePlayers);
         
         Console.WriteLine();
+        userTeam.DisplayTeam();
         Console.WriteLine($"Your team rating: {userTeam.CalculateTeamRating()}");
+
+        foreach (Team team in teams)
+        {
+            league1.AddTeam(team);
+        }
+
+        Schedule schedule = new Schedule();
+        schedule.GenerateSeason(teams);
+
+        schedule.SimulateGames();
+        league1.GetLeagueStandings();
     }
 }
